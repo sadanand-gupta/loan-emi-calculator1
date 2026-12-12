@@ -1,0 +1,275 @@
+/* To recolour the calculator, change only the values in this first block. */
+.emi {
+  --page: #0c4a4e;
+  --page-shape: #115a5e;
+  --accent: #ffc145;
+  --accent-line: #c98a10;
+  --loan: #006d94;
+  --interest: #b83a14;
+  --on-accent: #12302f;
+  --on-accent-soft: #4b3c12;
+  --ink: #12302f;
+  --muted: #52686a;
+  --focus: #0f7f83;
+  --field: #f1f6f6;
+  --field-line: #7d9496;
+  --error: #b3261e;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px 16px;
+  background:
+    radial-gradient(circle at 100% 0, var(--page-shape) 0 min(38vw, 520px), transparent calc(min(38vw, 520px) + 1px)),
+    radial-gradient(circle at 0 100%, var(--page-shape) 0 min(26vw, 360px), transparent calc(min(26vw, 360px) + 1px)),
+    var(--page);
+  color: var(--ink);
+  color-scheme: light;
+  font: 16px/1.5 'Inter Variable', system-ui, sans-serif;
+}
+
+.emi * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.emi,
+.emi :where(h1, p, dl, dd, fieldset) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.emi-top h1 {
+  color: #fff;
+  font: 600 clamp(2rem, 5vw, 2.9rem) / 1.1 'Outfit Variable', system-ui, sans-serif;
+  text-align: center;
+}
+
+.emi-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  width: min(900px, 100%);
+  padding: 12px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(3 28 30 / 35%);
+}
+
+/* Inputs */
+
+.emi-inputs {
+  display: grid;
+  gap: 24px;
+  padding: 32px 36px 32px 28px;
+}
+
+.emi-field {
+  padding: 0;
+  border: 0;
+}
+
+.emi-field label,
+.emi-field legend {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.emi-box,
+.emi-selects select {
+  height: 54px;
+  border: 1px solid var(--field-line);
+  border-radius: 14px;
+  background-color: var(--field);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.emi-box:hover,
+.emi-selects select:hover {
+  border-color: var(--focus);
+}
+
+.emi-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.emi-box span {
+  flex: none;
+  color: var(--muted);
+}
+
+.emi-box input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.emi-box[data-invalid='true'] {
+  border-color: var(--error);
+  background-color: #fdf3f2;
+}
+
+.emi-selects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.emi-selects select {
+  width: 100%;
+  padding: 0 34px 0 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2312302f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.500 1.500 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+}
+
+.emi-box:focus-within,
+.emi-selects select:focus-visible {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+  background-color: #fff;
+}
+
+.emi .emi-error {
+  margin-top: 6px;
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+/* Result */
+
+.emi-result {
+  display: grid;
+  align-content: center;
+  padding: 32px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.emi-result dt {
+  color: var(--on-accent-soft);
+  font-weight: 500;
+}
+
+.emi-result dd {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.emi-main {
+  font-size: clamp(2.6rem, 6vw, 3.5rem);
+  letter-spacing: -0.03em;
+}
+
+/* Loan and interest as shares of everything repaid. */
+.emi-split {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin: 20px 0 14px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.emi-split div {
+  flex-basis: 0;
+}
+
+.emi-split-loan,
+.emi-key-loan::before {
+  background: var(--loan);
+}
+
+.emi-split-interest,
+.emi-key-interest::before {
+  background: var(--interest);
+}
+
+.emi-key-loan::before,
+.emi-key-interest::before {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+  content: '';
+}
+
+.emi-rows div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 5px 0;
+}
+
+.emi-rows .emi-total {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--accent-line);
+  font-size: 1.125rem;
+}
+
+.emi-total dt {
+  color: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .emi {
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 28px 12px;
+  }
+
+  .emi-card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    padding: 8px;
+    border-radius: 24px;
+  }
+
+  .emi-inputs {
+    gap: 18px;
+    padding: 18px 14px 22px;
+  }
+
+  .emi-result {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi-box,
+  .emi-selects select {
+    transition: none;
+  }
+}
